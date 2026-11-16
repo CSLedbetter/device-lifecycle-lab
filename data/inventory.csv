@@ -1,0 +1,9 @@
+asset_tag,device_type,model,status,owner,assigned_date,warranty_end,mdm_enrolled,notes
+LAB-001,TBD,TBD,in_stock,,,,no,Real lab device. Fill in after enrollment
+SAMPLE-101,Mac,MacBook Air 13-inch (M3),assigned,Jordan Reyes,2026-03-02,2027-03-01,yes,Sample row
+SAMPLE-102,Mac,MacBook Pro 14-inch (M4),assigned,Priya Nair,2026-08-18,2027-08-17,yes,Sample row
+SAMPLE-103,Mac,MacBook Air 13-inch (M2),in_stock,,,2026-12-20,yes,Sample row. Wiped and ready to reassign
+SAMPLE-104,iPhone,iPhone 15,assigned,Marcus Lee,2025-11-10,2026-01-05,yes,Sample row
+SAMPLE-105,Mac,MacBook Pro 14-inch (M3),offboarding,Dana Kim,2025-06-01,2026-05-31,yes,Sample row. Locked and awaiting return
+SAMPLE-106,iPad,iPad Air (M2),in_repair,,,2027-02-14,no,Sample row. Screen repair
+SAMPLE-107,Mac,MacBook Air 13-inch (M1),retired,,,2024-11-30,no,Sample row. Released from MDM and recycled

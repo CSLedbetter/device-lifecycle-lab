@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Device Lifecycle Lab | Casey Ledbetter</title>
+<meta name="description" content="A home lab that documents Apple device onboarding, offboarding, and asset inventory with Jamf Now.">
+<meta property="og:title" content="Apple Device Lifecycle Lab">
+<meta property="og:description" content="Onboarding, offboarding, and asset inventory for Apple devices, built and documented in a home lab.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrap hero">
+  <p class="eyebrow">Home lab project</p>
+  <h1>Apple Device Lifecycle Lab</h1>
+  <p class="lede">A working process for onboarding, offboarding, and tracking Apple devices. Steps tagged LAB are tested on an iPhone or iPad in Jamf Now, and the evidence table shows which are complete. Zero-touch Mac steps are a documented design and are labeled that way.</p>
+  <nav>
+    <a href="#inventory">Inventory</a>
+    <a href="#runbook">Runbook</a>
+    <a href="https://github.com/CSLedbetter/device-lifecycle-lab">Code on GitHub</a>
+    <a href="https://caseyledbetter.com">Portfolio</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="inventory">
+    <h2>Asset inventory</h2>
+    <p class="note">Rows marked SAMPLE are fictional data that show the process. LAB rows are real lab devices.</p>
+    <div id="stats" class="stats" aria-live="polite"></div>
+    <div class="controls">
+      <label for="status">Status</label>
+      <select id="status"><option value="">All</option></select>
+    </div>
+    <div class="table-scroll">
+      <table id="assets">
+        <thead><tr><th>Asset</th><th>Model</th><th>Status</th><th>Owner</th><th>Warranty ends</th><th>MDM</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="runbook">
+    <div id="runbook-body"><p>Loading the runbook.</p></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Built by Casey Ledbetter with Claude Code. Hosted on Vercel.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
