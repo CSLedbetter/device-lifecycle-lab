@@ -50,8 +50,12 @@ export async function POST(request) {
     return json({ ok: true, skipped: `account_type ${linkedAccount.account_type} not allowed` });
   }
 
-  // 3. Only act on the BambooHR linked account. The Jira account also sends webhooks.
-  if (linkedAccount.id && linkedAccount.id !== process.env.MERGE_HRIS_LINKED_ACCOUNT_ID) {
+  // 3. Only act on the BambooHR linked account. The Jira account also sends webhooks,
+  //    and Merge's "Send test POST request" ping has no linked account at all.
+  if (!linkedAccount.id) {
+    return json({ ok: true, skipped: "no linked account in payload (test ping)" });
+  }
+  if (linkedAccount.id !== process.env.MERGE_HRIS_LINKED_ACCOUNT_ID) {
     return json({ ok: true, skipped: "not the HRIS linked account" });
   }
 
