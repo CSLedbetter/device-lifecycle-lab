@@ -14,10 +14,10 @@
 <header class="wrap hero">
   <p class="eyebrow">Home lab project</p>
   <h1>Apple Device Lifecycle Lab</h1>
-  <p class="lede">A working process for onboarding, offboarding, and tracking Apple devices. Steps tagged LAB are tested on an iPhone or iPad in Jamf Now, and the evidence table shows which are complete. Zero-touch Mac steps are a documented design and are labeled that way.</p>
+  <p class="lede">HR changes in BambooHR become onboarding and offboarding tickets in Jira through Merge, with no one copying details between systems. Underneath is a working process for onboarding, offboarding, and tracking Apple devices. Steps tagged LAB are tested on an iPhone or iPad in Jamf Now, and the evidence table shows which are complete. Zero-touch Mac steps are a documented design and are labeled that way.</p>
   <nav>
+    <a href="#merge">HR to IT tickets with Merge</a>
     <a href="#inventory">Inventory</a>
-    <a href="#merge">HR to IT tickets</a>
     <a href="#runbook">Runbook</a>
     <a href="https://github.com/CSLedbetter/device-lifecycle-lab">Code on GitHub</a>
     <a href="https://caseyledbetter.com">Portfolio</a>
@@ -25,22 +25,6 @@
 </header>
 
 <main class="wrap">
-  <section id="inventory">
-    <h2>Asset inventory</h2>
-    <p class="note">Rows marked SAMPLE are fictional data that show the process. LAB rows are real lab devices.</p>
-    <div id="stats" class="stats" aria-live="polite"></div>
-    <div class="controls">
-      <label for="status">Status</label>
-      <select id="status"><option value="">All</option></select>
-    </div>
-    <div class="table-scroll">
-      <table id="assets">
-        <thead><tr><th>Asset</th><th>Model</th><th>Status</th><th>Owner</th><th>Warranty ends</th><th>MDM</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-  </section>
-
   <section id="merge">
     <h2>HR to IT tickets with Merge</h2>
     <p class="note">When HR adds a new hire or ends someone's employment in BambooHR, an onboarding or offboarding ticket with the checklist from the runbook below appears in Jira. Both systems connect through <a href="https://merge.dev">Merge</a>'s Unified API, so the same code works with any HR system or ticketing tool Merge supports.</p>
@@ -64,6 +48,22 @@
     </div>
     <p>Signed webhooks are checked with HMAC-SHA256, unsigned and forged requests get a 401, and webhooks from the Jira account or Merge's test ping are skipped and logged. On Merge's free plan, field-level scopes are locked, so unused HR models are turned off and the function reads only name, work email, status, dates, and the HR link, and stores nothing.</p>
     <p><a href="https://github.com/CSLedbetter/device-lifecycle-lab/blob/main/docs/merge-integration.md">Setup, design choices, and the troubleshooting log</a> · <a href="https://github.com/CSLedbetter/device-lifecycle-lab/blob/main/api/merge-webhook.mjs">Webhook code</a></p>
+  </section>
+
+  <section id="inventory">
+    <h2>Asset inventory</h2>
+    <p class="note">Rows marked SAMPLE are fictional data that show the process. LAB rows are real lab devices.</p>
+    <div id="stats" class="stats" aria-live="polite"></div>
+    <div class="controls">
+      <label for="status">Status</label>
+      <select id="status"><option value="">All</option></select>
+    </div>
+    <div class="table-scroll">
+      <table id="assets">
+        <thead><tr><th>Asset</th><th>Model</th><th>Status</th><th>Owner</th><th>Warranty ends</th><th>MDM</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="runbook">
