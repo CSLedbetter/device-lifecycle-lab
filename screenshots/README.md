@@ -10,3 +10,21 @@ Evidence for the steps tagged LAB in the runbook. Crop or blur anything personal
 | `04-policy-on-device.png` | The device showing the management profile or enforced passcode rule |
 | `05-lock.png` | The Lock command sent in Jamf Now |
 | `06-offboarded.png` | The device wiped, or removed from management |
+
+## Merge integration
+
+Blur account tokens, API keys, the webhook signature key, and the Atlassian client secret before committing.
+
+| File | What it shows |
+|---|---|
+| `merge-01-linked-accounts.png` | Both test linked accounts (BambooHR and Jira) showing Linked with no issues |
+| `merge-02-jira-missing-credentials.png` | Integrations → Jira showing "Missing credentials" (troubleshooting #1) |
+| `merge-03-scopes-disabled.png` | A linked account with every model Disabled (troubleshooting #3) |
+| `merge-04-disabled-model-write.png` | The `400 DISABLED_MODEL_WRITE` response (troubleshooting #6) |
+| `merge-05-ticketing-scopes.png` | Ticketing scopes after the fix, with Ticket read and write enabled |
+| `merge-06-hris-field-scopes.png` | Employee field scopes with sensitive fields turned off |
+| `merge-07-first-ticket.png` | The `201` response and ITL-4 in Jira |
+| `merge-08-bamboohr-termination.png` | The test termination entered in BambooHR |
+| `merge-09-vercel-log.png` | The Vercel function log showing `Reconcile result` |
+| `merge-10-jira-offboarding-ticket.png` | The automatic offboarding ticket in Jira with its checklist |
+| `merge-11-duplicate-skipped.png` | A second resync where the log shows the ticket was skipped as a duplicate |
