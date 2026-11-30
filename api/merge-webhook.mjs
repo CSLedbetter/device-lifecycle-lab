@@ -55,7 +55,7 @@ export async function POST(request) {
   if (!linkedAccount.id) {
     return skip("no linked account in payload (test ping)");
   }
-  if (linkedAccount.id !== process.env.MERGE_HRIS_LINKED_ACCOUNT_ID) {
+  if (linkedAccount.id !== requireEnv("MERGE_HRIS_LINKED_ACCOUNT_ID")) {
     return skip(`not the HRIS linked account (${linkedAccount.id})`);
   }
 
@@ -93,6 +93,7 @@ function normalizeB64(value) {
 }
 
 async function reconcile() {
+  await checkConfig();
   const lookbackDays = Number(process.env.OFFBOARDING_LOOKBACK_DAYS ?? 14);
   const maxTickets = Number(process.env.MAX_TICKETS_PER_RUN ?? 5);
   const dryRun = String(process.env.DRY_RUN ?? "false").toLowerCase() === "true";
@@ -208,9 +209,19 @@ function listEmployees(params) {
 }
 
 async function listExistingTicketTitles() {
-  const tickets = await listAll("/ticketing/v1/tickets", requireEnv("MERGE_TICKETING_ACCOUNT_TOKEN"), {
-    collection_ids: requireEnv("MERGE_TICKET_COLLECTION_ID"),
-  });
+  const token = requireEnv("MERGE_TICKETING_ACCOUNT_TOKEN");
+  const collectionId = requireEnv("MERGE_TICKET_COLLECTION_ID");
+  let tickets;
+  try {
+    tickets = await listAll("/ticketing/v1/tickets", token, { collection_ids: collectionId });
+  } catch (err) {
+    // If Merge rejects the collection filter, read every ticket and filter here instead.
+    if (!String(err.message).includes(" 400")) throw err;
+    console.warn(`Collection filter rejected, filtering locally: ${err.message}`);
+    tickets = (await listAll("/ticketing/v1/tickets", token, {})).filter((t) =>
+      (t.collections ?? []).includes(collectionId),
+    );
+  }
   return new Set(tickets.map((t) => t.name));
 }
 
@@ -245,10 +256,28 @@ function mergeHeaders(accountToken) {
 // ---------------------------------------------------------------------------
 // Small utilities
 
+// Trims spaces, line breaks, and wrapping quotes, which are easy to paste into Vercel by accident.
 function requireEnv(name) {
-  const value = process.env[name];
+  const value = String(process.env[name] ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
   if (!value) throw new Error(`Missing environment variable ${name}`);
   return value;
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Catches a wrong or malformed ID before any ticket is read or written, in dry runs too.
+async function checkConfig() {
+  const collectionId = requireEnv("MERGE_TICKET_COLLECTION_ID");
+  if (!UUID.test(collectionId)) {
+    throw new Error(`MERGE_TICKET_COLLECTION_ID is not a valid ID (length ${collectionId.length}). Paste the Merge id from GET /ticketing/v1/collections with no spaces or quotes.`);
+  }
+  const res = await fetch(`${MERGE_BASE}/ticketing/v1/collections/${collectionId}`, {
+    headers: mergeHeaders(requireEnv("MERGE_TICKETING_ACCOUNT_TOKEN")),
+  });
+  if (res.status === 404) {
+    throw new Error(`MERGE_TICKET_COLLECTION_ID ${collectionId} is not a collection on the Jira linked account. Use the Merge id of the project, not a linked account ID or the Jira remote_id.`);
+  }
+  if (!res.ok) throw new Error(`GET /collections/${collectionId} returned ${res.status}: ${await safeText(res)}`);
 }
 
 // A skipped webhook still returns 200, so Merge does not treat it as a failed delivery.
