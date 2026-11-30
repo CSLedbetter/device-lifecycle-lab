@@ -47,16 +47,16 @@ export async function POST(request) {
     .split(",")
     .map((t) => t.trim().toUpperCase());
   if (linkedAccount.account_type && !allowedTypes.includes(String(linkedAccount.account_type).toUpperCase())) {
-    return json({ ok: true, skipped: `account_type ${linkedAccount.account_type} not allowed` });
+    return skip(`account_type ${linkedAccount.account_type} not allowed`);
   }
 
   // 3. Only act on the BambooHR linked account. The Jira account also sends webhooks,
   //    and Merge's "Send test POST request" ping has no linked account at all.
   if (!linkedAccount.id) {
-    return json({ ok: true, skipped: "no linked account in payload (test ping)" });
+    return skip("no linked account in payload (test ping)");
   }
   if (linkedAccount.id !== process.env.MERGE_HRIS_LINKED_ACCOUNT_ID) {
-    return json({ ok: true, skipped: "not the HRIS linked account" });
+    return skip(`not the HRIS linked account (${linkedAccount.id})`);
   }
 
   try {
@@ -249,6 +249,13 @@ function requireEnv(name) {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable ${name}`);
   return value;
+}
+
+// A skipped webhook still returns 200, so Merge does not treat it as a failed delivery.
+// The reason is logged because Vercel logs do not show response bodies.
+function skip(reason) {
+  console.log(`Skipped: ${reason}`);
+  return json({ ok: true, skipped: reason });
 }
 
 function json(body, status = 200) {
