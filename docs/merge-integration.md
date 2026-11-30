@@ -23,7 +23,7 @@ BambooHR ──sync──▶ Merge HRIS ──webhook──▶ api/merge-webhook
 | 14-day lookback for terminations | Old sample terminations in the trial data do not turn into a flood of tickets. |
 | `MAX_TICKETS_PER_RUN` cap and `DRY_RUN` mode | A bad filter cannot create hundreds of tickets. |
 | Custom domain for the webhook URL | The project's `*.vercel.app` URLs are behind Vercel SSO protection, so Merge would get a login page. |
-| Only the HR fields the tickets need | Sensitive fields such as SSN, date of birth, gender, and ethnicity are turned off in Merge's field-level scopes. |
+| Only the HR data the tickets need | Unused models with sensitive data (Dependent, Benefit, Employment with pay rates) are turned off in Merge. Field-level scopes are locked on Merge's free Launch plan, so the receiver reads only name, work email, status, dates, and the HR link, stores nothing, and never writes other fields into Jira. On a Professional plan, SSN, date of birth, gender, ethnicity, and marital status would also be turned off in Merge so they never leave the HR system. |
 
 ## Setup
 
@@ -33,7 +33,7 @@ BambooHR ──sync──▶ Merge HRIS ──webhook──▶ api/merge-webhook
 |---|---|
 | HRIS linked account | BambooHR (test linked account) |
 | Ticketing linked account | Jira Cloud through an Atlassian OAuth 2.0 app (Merge needs partner credentials for Atlassian) |
-| HRIS scopes | Employee (read), Employment, Group. Fields: names, work email, employment status, start, hire and termination dates, manager, groups |
+| HRIS scopes | Employee and Group (read). Dependent, Benefit, Employment, TimeOff, TimeOffBalance, and TimesheetEntry off |
 | Ticketing scopes | Ticket (read and write), Collection, User, Comment (read and write), Tag |
 | Webhook | Advanced → Webhooks → the sync webhook for linked accounts, pointed at the URL above |
 
@@ -66,6 +66,7 @@ Every issue below came up while building this. Each one is the kind of ticket a 
 | 6 | `400 DISABLED_MODEL_WRITE` on `POST /tickets` | Read and write are separate scopes, and write was off for Ticket | Scopes → Ticketing → Edit → enable Write on Ticket |
 | 7 | Employees sync but every field is `null` | Field-level scopes were off | Enable the needed fields on Employee, then resync. `include_remote_data=true` separates a Merge scope problem from a source data problem |
 | 8 | A webhook to a `*.vercel.app` URL would get a login page | Vercel SSO protection covers every URL except custom domains | Point the Merge webhook at the custom domain |
+| 9 | Field toggles such as `ethnicity` are grayed out, and `POST /linked-account-scopes` returns `403 Your organization does not allow modifying linked account scopes via API` | Field-level scopes are a Professional and Enterprise feature, in the dashboard and the API | Upgrade, turn off whole models that are not needed, or minimize on the receiving side |
 
 ## Test it
 

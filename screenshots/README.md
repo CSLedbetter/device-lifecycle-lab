@@ -22,7 +22,8 @@ Blur account tokens, API keys, the webhook signature key, and the Atlassian clie
 | `merge-03-scopes-disabled.png` | A linked account with every model Disabled (troubleshooting #3) |
 | `merge-04-disabled-model-write.png` | The `400 DISABLED_MODEL_WRITE` response (troubleshooting #6) |
 | `merge-05-ticketing-scopes.png` | Ticketing scopes after the fix, with Ticket read and write enabled |
-| `merge-06-hris-field-scopes.png` | Employee field scopes with sensitive fields turned off |
+| `merge-06a-sensitive-fields-before.png` | `/employees` returning gender, ethnicity, marital status, and date of birth |
+| `merge-06-field-scopes-plan-locked.png` | Employee field toggles grayed out on the Launch plan (troubleshooting #9) |
 | `merge-07-first-ticket.png` | The `201` response and ITL-4 in Jira |
 | `merge-08-bamboohr-termination.png` | The test termination entered in BambooHR |
 | `merge-09-vercel-log.png` | The Vercel function log showing `Reconcile result` |
