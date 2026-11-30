@@ -54,3 +54,13 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; backgrou
 .badge { font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 1px 8px; border-radius: 5px; color: var(--surface); margin-right: 4px; vertical-align: 1px; }
 .badge.lab { background: var(--lab); } .badge.design { background: var(--design); }
 footer { color: var(--muted); padding-top: 32px; padding-bottom: 48px; font-size: 14px; }
+
+.flow { list-style: none; padding: 0; margin: 16px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; counter-reset: step; }
+.flow li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; counter-increment: step; }
+.flow li b { display: block; }
+.flow li b::before { content: counter(step) ". "; color: var(--accent); }
+.flow li span { color: var(--muted); font-size: 14px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 14px; margin: 16px 0; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { padding: 8px 12px; color: var(--muted); font-size: 14px; }
