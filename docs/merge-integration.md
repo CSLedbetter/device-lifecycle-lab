@@ -67,6 +67,9 @@ Every issue below came up while building this. Each one is the kind of ticket a 
 | 7 | Employees sync but every field is `null` | Field-level scopes were off | Enable the needed fields on Employee, then resync. `include_remote_data=true` separates a Merge scope problem from a source data problem |
 | 8 | A webhook to a `*.vercel.app` URL would get a login page | Vercel SSO protection covers every URL except custom domains | Point the Merge webhook at the custom domain |
 | 9 | Field toggles such as `ethnicity` are grayed out, and `POST /linked-account-scopes` returns `403 Your organization does not allow modifying linked account scopes via API` | Field-level scopes are a Professional and Enterprise feature, in the dashboard and the API | Upgrade, turn off whole models that are not needed, or minimize on the receiving side |
+| 10 | Webhook signature key visible in a shared screenshot | A secret was exposed outside the password manager | Regenerate the key in Merge, update it in Vercel, redeploy, and delete the unblurred screenshot |
+| 11 | Secret updated in Vercel but the function still uses the old value | Environment variables are read when a deployment is built | Redeploy after changing any environment variable |
+| 12 | Merge's **Send test POST request** ran the full reconcile | The test ping has no `linked_account`, and the receiver only skipped a wrong account ID, not a missing one | Skip any webhook without a linked account. Found in the production log while `DRY_RUN` was still on |
 
 ## Test it
 
