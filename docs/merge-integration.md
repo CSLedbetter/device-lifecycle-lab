@@ -70,6 +70,7 @@ Every issue below came up while building this. Each one is the kind of ticket a 
 | 10 | Webhook signature key visible in a shared screenshot | A secret was exposed outside the password manager | Regenerate the key in Merge, update it in Vercel, redeploy, and delete the unblurred screenshot |
 | 11 | Secret updated in Vercel but the function still uses the old value | Environment variables are read when a deployment is built | Redeploy after changing any environment variable |
 | 12 | Merge's **Send test POST request** ran the full reconcile | The test ping has no `linked_account`, and the receiver only skipped a wrong account ID, not a missing one | Skip any webhook without a linked account. Found in the production log while `DRY_RUN` was still on |
+| 13 | A skipped webhook shows only `200` in Merge, and nothing explains why | Merge's webhook log does not record the **Send test POST request** button, and Vercel logs do not show response bodies | The receiver logs `Skipped: <reason>` for every webhook it ignores, so each decision shows in Vercel Logs |
 
 ## Test it
 
