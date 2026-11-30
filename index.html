@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apple Device Lifecycle Lab | Casey Ledbetter</title>
-<meta name="description" content="A home lab that documents Apple device onboarding, offboarding, and asset inventory with Jamf Now.">
+<meta name="description" content="A home lab that documents Apple device onboarding, offboarding, and asset inventory with Jamf Now, with HR changes in BambooHR creating Jira tickets through Merge.">
 <meta property="og:title" content="Apple Device Lifecycle Lab">
 <meta property="og:description" content="Onboarding, offboarding, and asset inventory for Apple devices, built and documented in a home lab.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,6 +17,7 @@
   <p class="lede">A working process for onboarding, offboarding, and tracking Apple devices. Steps tagged LAB are tested on an iPhone or iPad in Jamf Now, and the evidence table shows which are complete. Zero-touch Mac steps are a documented design and are labeled that way.</p>
   <nav>
     <a href="#inventory">Inventory</a>
+    <a href="#merge">HR to IT tickets</a>
     <a href="#runbook">Runbook</a>
     <a href="https://github.com/CSLedbetter/device-lifecycle-lab">Code on GitHub</a>
     <a href="https://caseyledbetter.com">Portfolio</a>
@@ -38,6 +39,31 @@
         <tbody></tbody>
       </table>
     </div>
+  </section>
+
+  <section id="merge">
+    <h2>HR to IT tickets with Merge</h2>
+    <p class="note">When HR adds a new hire or ends someone's employment in BambooHR, an onboarding or offboarding ticket with the checklist from the runbook below appears in Jira. Both systems connect through <a href="https://merge.dev">Merge</a>'s Unified API, so the same code works with any HR system or ticketing tool Merge supports.</p>
+    <ol class="flow">
+      <li><b>BambooHR</b><span>A termination or new hire is entered</span></li>
+      <li><b>Merge HRIS</b><span>Syncs the change and sends a signed webhook</span></li>
+      <li><b>Vercel Function</b><span>Verifies the signature, reads employees through Merge</span></li>
+      <li><b>Merge Ticketing</b><span>Creates the ticket, skipping any that already exist</span></li>
+      <li><b>Jira</b><span>The ticket lands in the IT Lifecycle project</span></li>
+    </ol>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>tickets from one sync</span></div>
+      <div class="stat"><b>0</b><span>duplicates on resend</span></div>
+      <div class="stat"><b>16</b><span>issues logged and fixed</span></div>
+    </div>
+    <div class="shots">
+      <figure><a href="screenshots/merge-07-bamboohr-termination.png"><img src="screenshots/merge-07-bamboohr-termination.png" alt="BambooHR profile for Jeremy Steel showing Employment Ended, leaving Nov 30, 2026" loading="lazy"></a><figcaption>1. A termination is entered in BambooHR.</figcaption></figure>
+      <figure><a href="screenshots/merge-09a-merge-webhook-log.png"><img src="screenshots/merge-09a-merge-webhook-log.png" alt="Merge webhook log showing LinkedAccount.sync_completed delivered with 200 OK" loading="lazy"></a><figcaption>2. Merge delivers the sync webhook and gets a 200.</figcaption></figure>
+      <figure><a href="screenshots/merge-10-jira-offboarding-ticket.png"><img src="screenshots/merge-10-jira-offboarding-ticket.png" alt="Jira ticket ITL-6, Offboarding: Jeremy Steel, with a six-step checklist" loading="lazy"></a><figcaption>3. The offboarding ticket appears in Jira with its checklist.</figcaption></figure>
+      <figure><a href="screenshots/merge-11-duplicate-skipped.png"><img src="screenshots/merge-11-duplicate-skipped.png" alt="Webhook response listing all four tickets as skipped because they already exist" loading="lazy"></a><figcaption>4. Sending the same webhook again creates no duplicates.</figcaption></figure>
+    </div>
+    <p>Signed webhooks are checked with HMAC-SHA256, unsigned and forged requests get a 401, and webhooks from the Jira account or Merge's test ping are skipped and logged. On Merge's free plan, field-level scopes are locked, so unused HR models are turned off and the function reads only name, work email, status, dates, and the HR link, and stores nothing.</p>
+    <p><a href="https://github.com/CSLedbetter/device-lifecycle-lab/blob/main/docs/merge-integration.md">Setup, design choices, and the troubleshooting log</a> · <a href="https://github.com/CSLedbetter/device-lifecycle-lab/blob/main/api/merge-webhook.mjs">Webhook code</a></p>
   </section>
 
   <section id="runbook">
